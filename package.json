@@ -1,8 +1,8 @@
 {
   "name": "vuln-diagnosis-lab",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Linux 계정관리 진단 학습·통합 SH 작성·TXT 리뷰",
+  "description": "Linux 취약점 진단 19개 항목 학습·교안형 통합 SH 작성·TXT 리뷰 (학습용 공개판)",
   "scripts": {
     "start": "node server.cjs",
     "test": "node --test tests/*.test.cjs"

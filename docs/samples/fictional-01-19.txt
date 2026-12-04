@@ -1,0 +1,106 @@
+FICTIONAL EDUCATIONAL SAMPLE - NOT A REAL HOST
+Time: 2026-01-01 12:00:00 +0900
+User: root
+========== 01. Default account check START ==========
+lp:x:4:7:lp:/var/spool/lpd:/sbin/nologin
+Default account Check Result : BAD
+--------------------[END]--------------------
+========== 02. root privilege check START ==========
+root privilege Check Result : GOOD
+root -> UID=0
+--------------------[END]--------------------
+========== 03. passwd file permission check START ==========
+-rw-r--r--. 1 root root 2000 Jan  1 12:00 /etc/passwd
+Passwd file permission check Result : GOOD
+--------------------[END]--------------------
+========== 04. group file permission check START ==========
+-rw-r--r--. 1 root root 800 Jan  1 12:00 /etc/group
+Group file permission check Result : GOOD
+--------------------[END]--------------------
+========== 05. Password rule check START ==========
+PASS_MIN_LEN 8
+PASS_MAX_DAYS 90
+PASS_MIN_DAYS 3
+
+PASS_MIN_LEN: GOOD
+PASS_MAX_DAYS: BAD
+PASS_MIN_DAYS: BAD
+Password rule Check Result : BAD
+--------------------[END]--------------------
+========== 06. Shell restriction check START ==========
+bin:x:1:1:bin:/bin:/sbin/nologin
+daemon:x:2:2:daemon:/sbin:/sbin/nologin
+nobody:x:65534:65534:Kernel Overflow User:/:/sbin/nologin
+shell check Result : GOOD
+--------------------[END]--------------------
+========== 07. su restriction and wheel member check START ==========
+#%PAM-1.0
+auth		sufficient	pam_rootok.so
+#auth		required	pam_wheel.so use_uid
+auth		substack	system-auth
+wheel:x:10:student
+su PAM Check Result : BAD
+wheel member (student only) Check Result : GOOD
+SU Check Result : BAD
+--------------------[END]--------------------
+========== 08. shadow file permission check START ==========
+----------. 1 root root 1000 Jan  1 12:00 /etc/shadow
+Shadow p38 pattern Check Result : GOOD
+Shadow file permission check Result : BAD
+--------------------[END]--------------------
+========== 09. UMASK check START ==========
+    # Default umask example (fictional comment)
+    umask 022
+UMASK Check Result : GOOD
+--------------------[END]--------------------
+========== 10. SetUID, SetGID check START ==========
+-rwsr-xr-x. 1 root root 50000 Jan  1 12:00 /usr/bin/at
+SetUID Check Result : BAD
+--------------------[END]--------------------
+========== 11. xinetd.conf file permission check START ==========
+/etc/xinetd.conf file not found
+--------------------[END]--------------------
+========== 12. history file permission check START ==========
+-rw-------. 1 student student 300 Jan  1 12:00 /home/student/.bash_history
+-rw-------. 1 root root 1500 Jan  1 12:00 /root/.bash_history
+History Check Result : GOOD
+--------------------[END]--------------------
+========== 13. profile permission check START ==========
+-rw-r--r--. 1 root root 1900 Jan  1 12:00 /etc/profile
+profile permission Check Result : GOOD
+--------------------[END]--------------------
+========== 14. hosts permission check START ==========
+-rw-r--r--. 1 root root 158 Jan  1 12:00 /etc/hosts
+hosts permission Check Result : GOOD
+--------------------[END]--------------------
+========== 15. issue permission check START ==========
+-rw-r--r--. 1 root root 23 Jan  1 12:00 /etc/issue
+issue permission Check Result : GOOD
+--------------------[END]--------------------
+========== 16. home directory permission check START ==========
+dr-xr-xr-x. 18 root root 235 Jan  1 12:00 /
+drwxrwxrwx. 3 student student 99 Jan  1 12:00 /home/student
+drwx------. 5 root root 200 Jan  1 12:00 /root
+Home directory permission Check Result : BAD
+BAD: /
+BAD: /bin
+BAD: /home/student
+--------------------[END]--------------------
+========== 17. home directory configuration check START ==========
+-rw-r--r--. 1 student student 141 Jan  1 12:00 /home/student/.bash_profile
+-rw-r--r--. 1 student student 492 Jan  1 12:00 /home/student/.bashrc
+Home configuration Check Result : GOOD
+--------------------[END]--------------------
+========== 18. PATH environment variable check START ==========
+PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+PATH Check Result : GOOD
+--------------------[END]--------------------
+========== 19. Session Time Out check START ==========
+Session Time Out Check Result : BAD
+--------------------[END]--------------------
+========== Check Result SUMMARY ==========
+GOOD : 11
+BAD : 7
+NO RESULT (file not found) : 1
+TOTAL : 19
+--------------------[END]--------------------

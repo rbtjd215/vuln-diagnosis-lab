@@ -47,3 +47,12 @@ button,input,.identity-card input{color:var(--ink);background:var(--white);borde
 @media screen{.review-view{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px}.review-view button{padding:12px 18px;font-size:14px}.review-view button[aria-pressed=true]{border:2px solid var(--ink);background:var(--soft);font-weight:700}.all-review-overview{margin:24px 0}.all-review-overview table{width:100%;min-width:470px}.all-review-overview th,.all-review-overview td{padding:13px 10px;font-size:13px}.all-review-list{display:flex;flex-direction:column;gap:22px}.all-review-item{width:100%;margin:0;min-width:0;padding:28px 30px}.all-review-item p,.all-review-item li{font-size:14px;line-height:1.9}.all-review-item .result-heading{align-items:center}.all-review-item h4{margin-top:24px}.all-review-item pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}.all-review-item .wide-details{margin-bottom:0}.review-warnings{border-left:2px solid var(--muted);padding:14px 18px 14px 32px;background:var(--soft)}.review-warnings li{margin:8px 0}}
 @media(max-width:720px){.all-review-item{padding:22px 18px}.review-view{flex-direction:column;align-items:stretch}.all-review-overview th,.all-review-overview td{font-size:12px}.all-review-item .result-heading{align-items:flex-start}}
 @media print{.review-view,#all-review{display:none!important}}
+/* 01–19 최종판 추가 */
+.sidebar nav{overflow-y:auto;flex:1;min-height:0;margin:0 -6px;padding:0 6px}.sidebar nav .sidebar-caption{margin:16px 0 6px}.sidebar nav .sidebar-caption:first-child{margin-top:0}.sidebar nav .course{padding:7px 12px;gap:11px;margin-bottom:2px}.brand{margin-bottom:26px}.sidebar-note{margin-top:14px}
+.lesson-section .lesson-code{font-size:12px;line-height:1.8;max-height:520px;overflow:auto;white-space:pre}.evidence-pre{max-height:420px;overflow:auto}
+.badge.NORESULT{border-style:dotted;opacity:.85}
+.insight-block h4{margin-top:22px}.insight-table{font-size:12px}.insight-table td,.insight-table th{padding:8px 10px;font-family:Consolas,"Malgun Gothic",monospace}.insight-table td.cell-no{font-weight:700;text-decoration:underline}.insight-notes li{font-size:12px}
+.chapter-row td{background:var(--soft);font-weight:700;font-size:11px;letter-spacing:.06em;padding:8px 12px}
+.summary-ok{grid-column:1/-1;margin:0}.meta-warning{font-weight:700}
+.count-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+@media print{.chapter-row td{background:#eee}}

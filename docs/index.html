@@ -3,107 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Linux 계정관리 01~08 진단 학습, 통합 SH 작성, 브라우저 안에서 처리하는 TXT 결과 리뷰.">
+  <meta name="description" content="Linux 취약점 진단 19개 항목 학습, 교안형 통합 SH 작성, 브라우저 안에서 처리하는 TXT 결과 리뷰.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>취약점 진단 실습실 · 01–08</title>
+  <title>취약점 진단 실습실 · 01–19</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
-  <script src="core.js" defer></script>
-  <script src="content.js" defer></script>
-<script src="bodies.js" defer></script>
-<script src="scripts.js" defer></script>
-<script src="review.js" defer></script>
-<script src="vendor/pdf-lib.min.js" defer></script>
-<script src="pdf.js" defer></script>
-<script src="workspace.js" defer></script>
+  <script src="script-data.js" defer></script>
+  <script src="items.js" defer></script>
+  <script src="checks.js" defer></script>
+  <script src="report.js" defer></script>
+  <script src="vendor/pdf-lib.min.js" defer></script>
+  <script src="pdf.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 이동</a>
   <aside class="sidebar" aria-label="학습 목차">
-    <a class="brand" href="#learn"><span class="brand-icon" aria-hidden="true">&gt;_</span><span>취약점 진단<span class="brand-sub">LEARNING LAB</span></span></a>
-    <p class="sidebar-caption">계정관리 실습</p>
-    <nav aria-label="진단 파트">
-      <a class="course active" href="#learn" data-part="01" aria-current="page"><span>01</span><strong>Default 계정</strong></a>
-      <a class="course" href="#learn" data-part="02"><span>02</span><strong>root 권한 관리</strong></a>
-      <a class="course" href="#learn" data-part="03"><span>03</span><strong>passwd 파일 권한</strong></a>
-      <a class="course" href="#learn" data-part="04"><span>04</span><strong>group 파일 권한</strong></a>
-      <a class="course" href="#learn" data-part="05"><span>05</span><strong>패스워드 사용규칙</strong></a>
-      <a class="course" href="#learn" data-part="06"><span>06</span><strong>Shell 제한</strong></a>
-      <a class="course" href="#learn" data-part="07"><span>07</span><strong>su 제한</strong></a>
-      <a class="course" href="#learn" data-part="08"><span>08</span><strong>shadow 파일 권한</strong></a>
-    </nav>
-    <div class="sidebar-note"><span class="tiny-label">PUBLIC LEARNING · 1.0</span><p>01–08 학습과 통합 SH 저장.<br>실행한 TXT를 근거와 함께 읽습니다.</p></div>
+    <a class="brand" href="#learn"><span class="brand-icon" aria-hidden="true">&gt;_</span><span>취약점 진단<span class="brand-sub">LEARNING LAB · FINAL</span></span></a>
+    <nav aria-label="진단 항목" id="part-nav"></nav>
+    <div class="sidebar-note"><span class="tiny-label">PUBLIC LEARNING · 2.0</span><p>19개 항목 학습과 교안형 통합 SH.<br>실행한 TXT를 근거와 함께 읽습니다.</p></div>
     <div class="sidebar-footer"><span class="connection-dot" aria-hidden="true"></span>브라우저 안에서 처리</div>
   </aside>
 
   <main id="main" tabindex="-1">
-    <header class="topbar"><span>학습실 <span class="muted">/</span> 계정관리 <span class="muted">/</span> <strong id="chapter-number">01</strong></span><div class="top-actions"><button id="theme-toggle" aria-label="어두운 화면으로 전환">어두운 화면</button><span class="local-label">학습용 공개판</span></div></header>
+    <header class="topbar"><span>학습실 <span class="muted">/</span> <span id="chapter-name">계정관리</span> <span class="muted">/</span> <strong id="chapter-number">01</strong></span><div class="top-actions"><button id="theme-toggle" aria-label="어두운 화면으로 전환">어두운 화면</button><span class="local-label">학습용 공개판</span></div></header>
     <div class="workspace">
-      <div class="chapter-heading"><div><p class="eyebrow">CHAPTER 01 &nbsp; / &nbsp; ACCOUNT MANAGEMENT</p><h1>Default 계정</h1><p class="intro">어떤 계정을 찾는지 이해하고,<br class="mobile-break"> 내 실행 결과를 근거와 함께 읽어봅니다.</p></div><div class="chapter-stamp" aria-hidden="true">01<span>진단의 시작</span></div></div>
+      <div class="chapter-heading"><div><p class="eyebrow">CHAPTER 01 / ACCOUNT MANAGEMENT</p><h1 id="part-title">Default 계정</h1><p class="intro" id="part-goal"></p></div><div class="chapter-stamp" aria-hidden="true">01<span>읽고, 쓰고, 확인하기</span></div></div>
       <nav class="steps" aria-label="학습 단계">
         <a href="#learn" data-step="learn" aria-current="step"><span>1</span>학습하기</a>
         <a href="#write" data-step="write"><span>2</span>코드 작성·저장</a>
         <a href="#run" data-step="run"><span>3</span>CentOS 실행</a>
         <a href="#review" data-step="review"><span>4</span>TXT 결과 리뷰</a>
       </nav>
-      <div class="mobile-part"><label for="part-picker">학습 파트 선택</label><select id="part-picker"><option value="01">01 Default 계정</option><option value="02">02 root 권한 관리</option><option value="03">03 passwd 파일 권한</option><option value="04">04 group 파일 권한</option><option value="05">05 패스워드 사용규칙</option><option value="06">06 Shell 제한</option><option value="07">07 su 제한</option><option value="08">08 shadow 파일 권한</option></select></div>
+      <div class="mobile-part"><label for="part-picker">학습 항목 선택</label><select id="part-picker"></select></div>
 
       <section class="panel" id="learn" aria-labelledby="learn-title">
         <div id="lesson-content"></div>
       </section>
 
       <section class="panel" id="write" aria-labelledby="write-title" hidden>
-        <div class="section-heading"><span class="section-num">02 / WRITE</span><h2 id="write-title" tabindex="-1">코드를 읽고, 수정하고, 저장하기</h2><p>입력 정보 → 코드 작성 → 작성 도움말 → 전체 미리보기·저장 순서로 진행합니다. 선택한 파트의 내용을 수정하고 01~08 코드가 담긴 SH 한 파일을 저장합니다. 새로고침하면 편집 내용은 초기화됩니다.</p></div>
-        <div class="card identity-card"><div><label for="student-id">학번</label><input id="student-id" value="20260001" maxlength="32" autocomplete="off" spellcheck="false"></div><div><label for="student-name">이름</label><input id="student-name" value="학생" maxlength="24" autocomplete="off" spellcheck="false"></div><div><label for="expected-user">07 본인 Linux 계정</label><input id="expected-user" value="student" maxlength="32" autocomplete="off" spellcheck="false"></div><p class="small">예시 정보입니다. 본인 정보로 바꿔주세요.<br>학번·이름은 파일명, Linux 계정은 07의 본인만 조건에 사용합니다. 서버로 보내지 않습니다.</p></div>
-        <div class="scope-row"><label for="save-scope">저장 범위</label><select id="save-scope"><option value="all">01~08 통합 SH 한 파일</option><option value="01">기존 01 시범 SH</option></select><p class="small">통합 파일은 다른 SH를 호출하지 않습니다. 07은 명시 구성원이 본인 하나인지 확인하는 예제 조건입니다.</p></div><div class="editor-layout"><div><div class="editor-heading"><label for="code-editor" id="editor-label">01번 점검 본문</label><button id="reset-code" class="text-button">예제로 되돌리기</button></div><textarea id="code-editor" spellcheck="false" aria-describedby="editor-help"></textarea><p id="editor-help" class="small">01은 RESULT 변수를 설정하고 공통부가 출력합니다. 02~08은 머리글·주 RESULT를 포함한 파트 블록입니다. 각 파트에서 주 RESULT가 한 번 기록되도록 작성해주세요. 공통 준비·SUMMARY는 전체 미리보기에서 확인합니다. 작성한 코드는 자동 채점하거나 실행하지 않습니다. 새로고침하면 작성 내용은 초기화됩니다.</p></div><aside class="card code-guide" id="code-guide"></aside></div>
-        <details class="wide-details"><summary>공통 기록 문법 자세히 보기</summary><div class="details-body table-scroll"><table><thead><tr><th>표현</th><th>하는 일</th></tr></thead><tbody><tr><td><code>cat /etc/passwd</code></td><td>계정 파일을 읽습니다. 예제는 읽기 실패 여부도 확인합니다.</td></tr><tr><td><code>grep -E "lp:|uucp:|nuucp:"</code></td><td>따옴표 안의 |는 또는, 명령 사이의 |는 출력 전달입니다.</td></tr><tr><td><code>$(...)</code></td><td>명령의 출력으로 값을 만듭니다. 백틱도 같은 역할로 사용됩니다.</td></tr><tr><td><code>wc -l</code></td><td>검색 후 남은 행 수를 셉니다. 소문자 l입니다.</td></tr><tr><td><code>if / then / else / fi</code></td><td>조건에 따라 실행할 부분을 나눕니다. fi는 해당 if의 끝입니다.</td></tr><tr><td><code>&gt; / &gt;&gt;</code></td><td>처음에는 결과 파일을 초기화하고, 이후 기록을 뒤에 추가합니다.</td></tr><tr><td><code>2&gt;&amp;1</code></td><td>오류 출력을 표준 출력과 같은 대상으로 보냅니다.</td></tr><tr><td><code>case와 집계</code></td><td>원문 주 결과를 상태별로 세어 SUMMARY에 연결합니다.</td></tr></tbody></table></div></details>
+        <div class="section-heading"><span class="section-num">02 / WRITE</span><h2 id="write-title" tabindex="-1">코드를 읽고, 수정하고, 저장하기</h2><p>입력 정보 → 항목별 코드 → 전체 미리보기·저장 순서로 진행합니다. 기본 코드는 실제 CentOS에서 실행해 결과를 확인한 최종 교안형 스크립트입니다. 학번·이름과 07 계정만 입력값으로 바뀌며, 01~19 코드가 담긴 SH 한 파일로 저장합니다. 새로고침하면 편집 내용은 초기화됩니다.</p></div>
+        <div class="card identity-card"><div><label for="student-id">학번</label><input id="student-id" value="20260001" maxlength="32" autocomplete="off" spellcheck="false"></div><div><label for="student-name">이름</label><input id="student-name" value="학생" maxlength="24" autocomplete="off" spellcheck="false"></div><div><label for="expected-user">07 본인 Linux 계정</label><input id="expected-user" value="student" maxlength="32" autocomplete="off" spellcheck="false"></div><p class="small">예시 정보입니다. 본인 정보로 바꿔주세요.<br>학번·이름은 파일명(학번-이름.sh / .txt), Linux 계정은 07의 wheel 구성원 조건에 쓰입니다. 서버로 보내지 않습니다.</p></div>
+        <div class="editor-layout"><div><div class="editor-heading"><label for="code-editor" id="editor-label">01번 코드</label><button id="reset-code" class="text-button">기본 코드로 되돌리기</button></div><textarea id="code-editor" spellcheck="false" aria-describedby="editor-help"></textarea><p id="editor-help" class="small">항목 하나의 코드 블록입니다. 시작 머리글, 결과 줄(… Result : GOOD/BAD), [END] 줄이 있어야 결과 리뷰와 마지막 집계가 이 항목을 읽습니다. 07의 계정 자리는 __EXPECTED_USER__로 두면 입력란 값이 들어갑니다. 작성한 코드는 자동 채점하거나 실행하지 않습니다.</p><div id="lint-box" class="callout warning" hidden></div></div><aside class="card code-guide" id="code-guide"></aside></div>
+        <details class="wide-details"><summary>공통 문법 자세히 보기</summary><div class="details-body table-scroll"><table><thead><tr><th>표현</th><th>하는 일</th></tr></thead><tbody><tr><td><code>[ -f 파일 ] / [ -d 경로 ]</code></td><td>일반 파일 / 디렉터리가 있는지 확인합니다. 권한이 적절한지 보는 조건은 아닙니다.</td></tr><tr><td><code>`명령`</code></td><td>명령의 출력으로 값을 만듭니다(명령 치환).</td></tr><tr><td><code>awk -F: '{print $6}'</code></td><td>콜론으로 나눈 여섯째 필드를 출력합니다. -F 뒤가 구분자입니다.</td></tr><tr><td><code>grep -v / -i / -E / -w</code></td><td>제외 / 대소문자 무시 / 확장 정규식(| = 또는) / 단어 단위 일치</td></tr><tr><td><code>wc -l</code></td><td>남은 행 수를 셉니다. 소문자 l입니다.</td></tr><tr><td><code>-eq / -gt / -ge</code></td><td>정수 같음 / 큼 / 크거나 같음</td></tr><tr><td><code>&gt; / &gt;&gt; / 2&gt;&amp;1</code></td><td>새로 쓰기 / 뒤에 추가 / 오류 출력도 같은 곳으로</td></tr><tr><td><code>for x in $LIST; do … done</code></td><td>목록의 값을 하나씩 x에 넣어 반복합니다.</td></tr></tbody></table></div></details>
         <details class="wide-details" id="preview-details"><summary>저장될 SH 전체 미리보기</summary><pre id="script-preview" class="code-preview"></pre></details>
         <p id="code-message" role="status" class="small"></p>
         <div class="panel-bottom"><a class="text-button" href="#learn">← 학습으로</a><div class="actions"><button id="download-sh" class="button primary">통합 SH 저장 ↓</button><a class="button secondary" href="#run">CentOS 실행 안내 →</a></div></div>
       </section>
 
       <section class="panel" id="run" aria-labelledby="run-title" hidden>
-        <div class="section-heading"><span class="section-num">03 / RUN ON CENTOS</span><h2 id="run-title" tabindex="-1">CentOS에서 실행하고 TXT 가져오기</h2><p>SH 옮기기 → 문법 확인 → 실행 → TXT 가져오기 순서로 진행합니다. 아래 안내를 따라 본인의 CentOS 실습 VM에서 실행해주세요. 사이트에서 명령을 실행하지는 않습니다.</p></div>
-        <div class="run-grid"><article class="card"><span class="run-number">1</span><h3>새 실습 폴더로 SH 옮기기</h3><p>공유 폴더나 파일 전송 도구로 저장한 SH를 옮깁니다. 실제 과제 최종본과 분리된 새 폴더에서 진행해주세요. 같은 이름의 결과 TXT는 실행할 때 새로 기록됩니다.</p><pre class="light-code"><code>mkdir -p ~/account-learning
-cd ~/account-learning</code></pre><p class="small">이 폴더 안에 다운로드한 SH를 넣은 뒤 다음 순서로 진행합니다.</p></article><article class="card"><span class="run-number">2</span><h3>Bash 문법 확인</h3><pre class="light-code"><code id="syntax-command"></code></pre><p><code>bash -n</code>은 실행하지 않고 문법을 확인합니다. 아무 출력이 없고 종료 상태가 0인지 확인하세요. 오류가 나오면 코드와 표시된 줄을 먼저 다시 봅니다.</p></article><article class="card"><span class="run-number">3</span><h3>실행하고 결과 확인</h3><pre class="light-code"><code id="execute-command"></code></pre><p><code>bash 파일명</code>으로 읽어 실행하므로 실행 권한을 777로 줄 필요가 없습니다. 예제는 계정 정보를 조회하고 현재 폴더에 TXT를 만듭니다.</p></article><article class="card"><span class="run-number">4</span><h3>TXT를 이 컴퓨터로 가져오기</h3><p>생성된 <strong id="result-filename"></strong>를 Windows로 옮깁니다. UTF-8 TXT를 선택하고 01~08 주 결과·근거·상세 상태·SUMMARY·[END]를 확인하세요.</p><a class="button primary" href="#review">TXT 결과 리뷰로 →</a></article></div>
-        <article class="callout"><h3>실행이 막혔을 때</h3><p>Linux 폴더와 파일 이름이 맞는지 확인하고, SH가 UTF-8·LF인지 봅니다. 기본 다운로드는 이 형식을 사용합니다. 조회 실패는 CHECK로 기록할 수 있으므로 원문 오류를 함께 읽습니다. BAD만으로 문법 오류나 불필요한 계정이라고 판단하지 않습니다.</p></article>
+        <div class="section-heading"><span class="section-num">03 / RUN ON CENTOS</span><h2 id="run-title" tabindex="-1">CentOS에서 실행하고 TXT 가져오기</h2><p>SH 옮기기 → 문법 확인 → root로 실행 → TXT 가져오기 순서로 진행합니다. 본인의 실습 VM에서 실행해주세요. 사이트는 명령을 실행하지 않습니다.</p></div>
+        <div class="run-grid"><article class="card"><span class="run-number">1</span><h3>새 실습 폴더로 SH 옮기기</h3><p>공유 폴더나 파일 전송 도구로 저장한 SH를 옮깁니다. 같은 이름의 결과 TXT는 실행할 때 새로 기록됩니다.</p><pre class="light-code"><code>mkdir -p ~/diagnosis-final
+cd ~/diagnosis-final</code></pre></article><article class="card"><span class="run-number">2</span><h3>Bash 문법 확인</h3><pre class="light-code"><code id="syntax-command"></code></pre><p><code>bash -n</code>은 실행하지 않고 문법만 확인합니다. 출력이 없고 마지막 숫자가 0이면 통과입니다.</p></article><article class="card"><span class="run-number">3</span><h3>root로 실행하고 결과 확인</h3><pre class="light-code"><code id="execute-command"></code></pre><p>/etc/shadow 등은 root만 읽을 수 있습니다. root가 아니면 결과 맨 위에 WARNING 줄이 남습니다. <strong>18 PATH는 실행한 셸의 PATH를 읽으므로</strong> <code>su -</code>로 root 로그인 셸에서 실행할 때와 <code>sudo</code>로 실행할 때 결과가 다를 수 있습니다.</p></article><article class="card"><span class="run-number">4</span><h3>TXT를 이 컴퓨터로 가져오기</h3><p>생성된 <strong id="result-filename"></strong>를 Windows로 옮긴 뒤 리뷰 화면에서 선택합니다. 실행 후 폴더에는 결과 TXT 하나만 남습니다(임시 파일은 스크립트가 지움).</p><a class="button primary" href="#review">TXT 결과 리뷰로 →</a></article></div>
+        <article class="callout"><h3>실행이 막혔을 때</h3><p>파일 이름과 폴더가 맞는지, SH가 UTF-8·LF인지 확인합니다(기본 저장 형식). 결과에 “file not found”가 있으면 그 항목은 파일이 없어 판정하지 않은 것(NO RESULT)입니다. BAD만으로 스크립트 오류라고 판단하지 않습니다.</p></article>
         <div class="panel-bottom"><a href="#write" class="text-button">← 코드 수정·저장</a><a href="#review" class="button secondary">리뷰 화면으로 →</a></div>
       </section>
 
       <section class="panel" id="review" aria-labelledby="review-title" hidden>
-        <div class="section-heading"><span class="section-num">04 / REVIEW</span><h2 id="review-title" tabindex="-1">결과를, 근거와 함께</h2><p>통합 TXT 한 파일을 선택하면 01~08 전체 리뷰를 한 화면에서 읽을 수 있습니다. 전체 보기와 항목별 보기를 전환하며 근거와 재확인 방법을 확인하세요. TXT에 기록된 상태를 보존하고 해설을 더합니다. SH 입력과 학생 코드 전체 자동 판정은 지원하지 않습니다.</p></div>
+        <div class="section-heading"><span class="section-num">04 / REVIEW</span><h2 id="review-title" tabindex="-1">결과를, 근거와 함께</h2><p>최종 스크립트로 만든 TXT 한 파일을 선택하면 19개 항목을 한 화면에서 읽을 수 있습니다. TXT에 기록된 결과는 그대로 두고, 교안 기준과의 차이를 참고로 덧붙입니다.</p></div>
         <div class="upload-card"><div class="file-icon" aria-hidden="true">TXT</div><div><label for="txt-file">CentOS 실행 결과 선택</label><p>UTF-8 · .txt · 최대 1 MB · LF/CRLF</p><input id="txt-file" type="file" accept=".txt,text/plain" aria-describedby="file-help"></div><p id="file-help" class="small">선택한 파일은 이 브라우저에서만 읽습니다.<br>서버 저장·전송·외부 AI 호출은 없습니다.</p></div>
-        <p id="file-message" role="status" class="file-message">01~08 통합 TXT 또는 한 항목으로 나눈 TXT를 선택해주세요. 통합 파일은 전체 리뷰, 분리 파일은 해당 항목이 자동으로 열립니다.</p>
-        <div class="review-selector"><label for="review-part">리뷰할 항목</label><select id="review-part"><option value="all">전체 리뷰</option><option value="01" selected>01 Default 계정</option><option value="02">02 root 권한 관리</option><option value="03">03 passwd 파일 권한</option><option value="04">04 group 파일 권한</option><option value="05">05 패스워드 사용규칙</option><option value="06">06 Shell 제한</option><option value="07">07 su 제한</option><option value="08">08 shadow 파일 권한</option></select><button id="learn-current" class="text-button">이 항목 학습하기 →</button></div><div class="sample-row"><span id="sample-label">선택 항목의 가상 예시</span><button data-sample="GOOD">GOOD</button><button data-sample="BAD">BAD</button><button data-sample="CHECK">CHECK</button><button data-sample="SKIP">SKIP</button><button data-sample="INSUFFICIENT">근거 없는 BAD</button><button id="clear-review" class="text-button">결과 지우기</button></div>
+        <p id="file-message" role="status" class="file-message">최종 스크립트의 결과 TXT를 선택하거나 아래 가상 예시를 열어보세요.</p>
+        <div class="review-selector"><label for="review-part">리뷰할 항목</label><select id="review-part"></select><button id="learn-current" class="text-button">이 항목 학습하기 →</button></div>
+        <div class="sample-row"><span id="sample-label">가상 예시</span><button id="sample-full">19개 전체 예시</button><button data-sample="GOOD">GOOD</button><button data-sample="BAD">BAD</button><button data-sample="NO RESULT">NO RESULT</button><button id="clear-review" class="text-button">결과 지우기</button></div>
         <div id="review-output" hidden aria-live="polite">
-          <div class="review-top"><div><span class="tiny-label" id="review-file"></span><h3 id="review-report-title">01번 결과 리뷰</h3></div><button id="print-review" class="button secondary">전체 리뷰 인쇄 / PDF 저장</button></div>
+          <div class="review-top"><div><span class="tiny-label" id="review-file"></span><h3 id="review-report-title">결과 리뷰</h3></div><button id="print-review" class="button secondary">전체 리뷰 인쇄</button></div>
           <div id="report-meta" class="metadata"></div><div id="report-counts" class="count-grid"></div>
-          <p class="small">집계는 인식한 주 RESULT만 셉니다. 01~08의 행 번호·상태·교육 해설을 항목별로 읽습니다. 상세 RESULT는 주 결과에 더하지 않습니다.</p>
+          <p class="small">집계는 항목별 최종 결과 한 줄만 셉니다. 05의 PASS 세 줄, 07의 su PAM·wheel member, 08의 p38 pattern 같은 세부 결과는 더하지 않습니다(스크립트의 SUMMARY와 같은 방식).</p>
           <div id="report-warnings" class="callout warning" hidden></div>
           <div class="review-view" role="group" aria-label="리뷰 보기 방식"><button type="button" data-review-view="all" aria-pressed="true">전체 항목 한눈에</button><button type="button" data-review-view="item" aria-pressed="false">항목별 자세히</button></div>
-          <p class="small">같은 TXT로 전체·항목별 보기를 전환할 수 있습니다. 리뷰할 항목에서 ‘전체 리뷰’를 선택하면 파일의 검토 범위 전체를, 01~08을 선택하면 해당 항목의 상세 보기를 읽습니다.</p>
           <div id="all-review"></div>
-          <div class="review-layout" id="item-review" hidden><article class="card result-card"><div class="result-heading"><span id="result-badge" class="badge"></span><h3 id="result-item-title">01 Default 계정</h3></div><p id="result-meaning"></p><h4>원본에 기록된 주 결과</h4><pre id="original-result" class="light-code"></pre><h4>TXT에서 확인한 근거</h4><div id="evidence"></div><div id="evidence-warnings" class="callout warning" hidden></div><p class="small">GOOD는 시스템 전체의 안전을 뜻하지 않고, BAD는 학생 코드의 오류를 뜻하지 않습니다. 실행 진위·대상 호스트·실행 코드 일치는 TXT만으로 확인하지 못합니다.</p></article><article class="card next-action"><span class="tiny-label">다음 학습과 재확인</span><h3 id="next-title">존재 확인 다음에는<br>사용 여부를 확인합니다</h3><p id="next-context">계정의 사용 목적을 검토하고, 미사용이 확실한 계정 정리와 로그인 불필요 계정의 Shell 제한을 학습합니다.</p><ol id="next-steps"><li>계정 행과 검색 행 수, 기록된 오류를 확인합니다.</li><li>관리 목적과 실제 사용 중인 서비스, 계정이 필요한 이유를 실습 환경에서 확인합니다.</li><li>미사용이 확실한 경우에만 관리자 검토 아래 필요한 보완을 학습합니다.</li><li>필요한 보완 뒤 같은 스크립트를 다시 실행하고 새 TXT의 근거와 결과를 비교합니다.</li></ol><pre class="light-code"><code id="next-query">cat /etc/passwd |
-  grep -E "lp:|uucp:|nuucp:"
-echo $?</code></pre><p id="next-query-help" class="small">마지막 숫자는 직전 검색의 종료 상태입니다. 0은 일치 행 있음, 1은 일치 행 없음이며 행 수와 다른 값입니다. 오류는 출력 원문도 함께 확인합니다.</p><a class="source-link" href="#learn">관련 개념 다시 학습하기 →</a></article></div>
-          <details class="wide-details"><summary>인식한 항목·상세 결과 보기</summary><div id="section-overview" class="details-body"></div></details>
+          <div class="review-layout" id="item-review" hidden>
+            <article class="card result-card"><div class="result-heading"><span id="result-badge" class="badge"></span><h3 id="result-item-title">01 Default 계정</h3></div><p id="result-meaning"></p><h4>원문의 결과 줄</h4><pre id="original-result" class="light-code"></pre><h4>TXT에 남은 근거</h4><div id="evidence"></div><div id="insight"></div><div id="evidence-warnings" class="callout warning" hidden></div><p class="small">GOOD는 시스템 전체의 안전을, BAD는 학생 코드의 오류를 뜻하지 않습니다. 실행 진위·대상 호스트·실행 코드 일치는 TXT만으로 확인하지 못합니다.</p></article>
+            <article class="card next-action"><span class="tiny-label">다음 학습과 재확인</span><h3 id="next-title"></h3><p id="next-context"></p><ol id="next-steps"></ol><pre class="light-code"><code id="next-query"></code></pre><p id="next-query-help" class="small"></p><a class="source-link" id="learn-link" href="#learn">관련 개념 다시 학습하기 →</a></article>
+          </div>
           <details class="wide-details"><summary>입력 TXT 원문과 행 번호 보기</summary><pre id="raw-report" class="raw-report"></pre></details>
-
           <div id="print-all" class="print-all"></div>
         </div>
-        <details class="wide-details"><summary>지원 TXT 양식과 인식 실패 안내</summary><div class="details-body"><p>현재 기본형 01~08 통합 보고서와 <code>Scope: 01-only</code>부터 <code>Scope: 08-only</code>까지의 단일 항목 보고서를 읽습니다. 분리 파일의 Scope는 검토 범위를 뜻하며 실행 진위를 증명하지 않습니다. 번호 구간과 주 RESULT가 필요합니다. 누락·중복·SUMMARY 차이·[END] 부재는 확인 필요로 알리며 새 판정으로 바꾸지 않습니다.</p><pre class="light-code"><code>[Report 1] ...
-Scope: 01-only
-========== [01] Default account check ==========
-근거 원문
-RESULT: BAD -- 설명
-========== SUMMARY ==========
-GOOD=0 BAD=1 CHECK=0 SKIP=0 TOTAL=1
-[END]</code></pre><p>다른 양식은 원문을 보존하고 지원 형식 확인을 안내합니다. 읽을 수 없는 인코딩은 원본을 남긴 채 UTF-8 사본으로 저장해주세요.</p></div></details>
+        <details class="wide-details"><summary>지원 TXT 양식과 인식 실패 안내</summary><div class="details-body"><p>이 사이트에서 저장한 최종 교안형 스크립트의 결과를 읽습니다. 항목마다 시작 머리글과 [END] 줄, 마지막에 SUMMARY 구간이 있어야 합니다. 한 항목만 있는 TXT(SUMMARY 없음)는 그 항목만 리뷰합니다. 누락·중복·SUMMARY 차이는 확인 필요로 알리며 새 판정으로 바꾸지 않습니다.</p><pre class="light-code"><code>Time: 2026-01-01 12:00:00 +0900
+User: root
+========== 01. Default account check START ==========
+(근거 원문)
+Default account Check Result : BAD
+--------------------[END]--------------------
+…
+========== Check Result SUMMARY ==========
+GOOD : 0
+BAD : 1
+NO RESULT (file not found) : 18
+TOTAL : 19
+--------------------[END]--------------------</code></pre><p>중간과제 형식([01] 머리글·RESULT: 줄)의 TXT는 이 사이트에서 읽지 않습니다. 읽을 수 없는 인코딩은 원본을 남긴 채 UTF-8 사본으로 저장해주세요.</p></div></details>
       </section>
-      <footer class="page-footer"><span>취약점 진단 실습실 · 01–08 로컬 학습</span><a href="#learn">학습으로 돌아가기</a></footer>
-
+      <footer class="page-footer"><span>취약점 진단 실습실 · 01–19 학습용 공개판</span><a href="#learn">학습으로 돌아가기</a></footer>
     </div>
   </main>
-  <noscript>이 시범 사이트의 단계 이동과 TXT 리뷰는 JavaScript가 필요합니다.</noscript>
+  <noscript>이 사이트의 단계 이동과 TXT 리뷰는 JavaScript가 필요합니다.</noscript>
 </body>
 </html>
